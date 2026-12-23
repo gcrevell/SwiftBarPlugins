@@ -63,22 +63,26 @@ def _rates(input_price, output_price, cache_read_multiplier=0.1):
     }
 
 
+_FABLE_5_2 = _rates(8.00, 40.00, cache_read_multiplier=0.025)   # Fable 5.2, Mythos 5.2
 _FABLE_5_1 = _rates(10.00, 50.00, cache_read_multiplier=0.025)  # Fable 5.1, Mythos 5.1
 _FABLE_5 = _rates(10.00, 50.00)          # Fable 5, Mythos 5
-_OPUS_5_5 = _rates(4.00, 20.00, cache_read_multiplier=0.05)     # Opus 5.5
+_OPUS_5_5 = _rates(4.00, 20.00, cache_read_multiplier=0.05)     # Opus 5.6, 5.5
 _OPUS_CURRENT = _rates(5.00, 25.00)      # Opus 5, Opus 4.8, 4.7, 4.6, 4.5
 _OPUS_LEGACY = _rates(15.00, 75.00)      # Opus 4.1, 4.0 and older (retired)
-_SONNET_5_5 = _rates(2.00, 10.00)        # Sonnet 5.5
+_SONNET_5_5 = _rates(2.00, 10.00, cache_read_multiplier=0.05)   # Sonnet 5.6, 5.5
 _SONNET_5 = _rates(2.00, 10.00)          # Sonnet 5 (permanent price; the planned 2026-09-01 increase to $3/$15 was cancelled)
 _SONNET_CURRENT = _rates(3.00, 15.00)    # Sonnet 4.6, 4.5, 4.0
 _HAIKU_5_5 = _rates(0.10, 0.50)         # Haiku 5.5 (prompts up to 100K tokens; $0.50/$2.50 beyond, not modeled)
 _HAIKU = _rates(1.00, 5.00)              # Haiku 4.5
 
 _STATIC_PRICING = {
+    "claude-fable-5-2": _FABLE_5_2,
+    "claude-mythos-5-2": _FABLE_5_2,
     "claude-fable-5-1": _FABLE_5_1,
     "claude-mythos-5-1": _FABLE_5_1,
     "claude-fable-5": _FABLE_5,
     "claude-mythos-5": _FABLE_5,
+    "claude-opus-5-6": _OPUS_5_5,
     "claude-opus-5-5": _OPUS_5_5,
     "claude-opus-5": _OPUS_CURRENT,
     "claude-opus-4-8": _OPUS_CURRENT,
@@ -90,6 +94,7 @@ _STATIC_PRICING = {
     "claude-opus-4-1-20250805": _OPUS_LEGACY,
     "claude-opus-4-0": _OPUS_LEGACY,
     "claude-opus-4-20250514": _OPUS_LEGACY,
+    "claude-sonnet-5-6": _SONNET_5_5,
     "claude-sonnet-5-5": _SONNET_5_5,
     "claude-sonnet-5": _SONNET_5,
     "claude-sonnet-4-6": _SONNET_CURRENT,
